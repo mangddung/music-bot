@@ -14,5 +14,9 @@ COPY . .
 # ffmpeg 설치
 RUN apt-get update && apt-get install -y ffmpeg
 
+# root 대신 일반 사용자로 실행 (코드는 root 소유라 봇이 바꿀 수 없음)
+RUN useradd --uid 1000 --create-home app
+USER app
+
 # 컨테이너가 시작할 때 실행될 명령어
 CMD ["python", "run.py"]
